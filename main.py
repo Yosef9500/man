@@ -4,33 +4,18 @@ from queing import qing
 from keys import TOKEN
 
 
-subsList=[
-'medicine'
-,'surgery'
-,'fish'
-,'clinical'
-,'obstetric'
-,'milk'
-,'hygiene'
-,'salt fish'
-,'diagnosis']
-
-
-subsKeys =[[InlineKeyboardButton(text=x,callback_data=x) for x in subsList[:3]],
-           [InlineKeyboardButton(text=z,callback_data=z) for z in subsList[3:6]],
-           [InlineKeyboardButton(text=y,callback_data=y) for y in subsList[6:]]
-           ]
 
 async def start(update:Update, context:ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text('Whats good my nigga!!😎🤙🏿\nTell me what are you seeking??',reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton(text='sources', callback_data='sources')], [InlineKeyboardButton(text='questions', callback_data='questions')]]))
 
 async def qq(update:Update, context:ContextTypes.DEFAULT_TYPE):
-    calling= update.callback_query.data
+    calling= update.callback_query
     await calling.answer()
-    back= qing(calling)
+    back= qing(calling.data)
+    
     print(back)
-    print(calling)
-    await update.message.edit_text(text=back['text'], reply_markup=InlineKeyboardMarkup(back['inline']))
+    print(calling.data)
+    await calling.edit_message_text(text=back['text'], reply_markup=InlineKeyboardMarkup(back['inline']))
 
   
     
