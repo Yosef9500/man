@@ -2,19 +2,23 @@ from telegram import Update,InlineKeyboardButton,InlineKeyboardMarkup
 from telegram.ext import ContextTypes,Application,CommandHandler, InlineQueryHandler,CallbackQueryHandler
 from queing import qing
 from keys import TOKEN
+import users
 
 
 
 async def start(update:Update, context:ContextTypes.DEFAULT_TYPE):
+    usser=update.effective_user 
+    theUser=users.User(
+        usser.id,usser.full_name,usser.username,[]
+    )
+    users.usersDict[theUser.id]=theUser
     await update.message.reply_text('Whats good my nigga!!😎🤙🏿\nTell me what are you seeking??',reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton(text='sources', callback_data='sources')], [InlineKeyboardButton(text='questions', callback_data='questions')]]))
 
 async def qq(update:Update, context:ContextTypes.DEFAULT_TYPE):
     calling= update.callback_query
-    await calling.answer()
     back= qing(calling.data)
     
-    print(back)
-    print(calling.data)
+    await calling.answer()
     await calling.edit_message_text(text=back['text'], reply_markup=InlineKeyboardMarkup(back['inline']))
 
   
