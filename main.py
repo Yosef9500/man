@@ -7,7 +7,7 @@ import users
 
 
 async def start(update:Update, context:ContextTypes.DEFAULT_TYPE):
-    usser=update.effective_user 
+    usser=update.effective_user
     theUser=users.User(
         usser.id,usser.full_name,usser.username,[]
     )
@@ -16,7 +16,14 @@ async def start(update:Update, context:ContextTypes.DEFAULT_TYPE):
 
 async def qq(update:Update, context:ContextTypes.DEFAULT_TYPE):
     calling= update.callback_query
-    back= qing(calling.data)
+    theid=update.effective_user.id 
+    back= qing(calling.data,theid)
+    if users.usersDict[theid].mood=='forwarding':
+        print(back)
+        print('yeahhhh')
+        await update.effective_chat.forward_messages_from(-1003881509150,back['mid'])
+        await calling.answer()
+        await update.effective_chat.send_message('yeah man')
     
     await calling.answer()
     await calling.edit_message_text(text=back['text'], reply_markup=InlineKeyboardMarkup(back['inline']))

@@ -27,11 +27,7 @@ def searching(table:str,txt:str, cons=None):
         theset = set(fetched)
         listed = [list(x)[0] for x in theset]
         yeah = map(list,listed)
-        print(yeah)
-        print (listed)
         connection.close()
         return listed
 
 
-
-print(searching('theo','nature','sub = \'clinical\''))
